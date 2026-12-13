@@ -39,20 +39,13 @@ flowchart LR
 
 ---
 
-## 30-Second Installation
+## Installation
 
-```bash
-git clone https://github.com/dmatora/agent-skills.git ~/Developer/agent-skills
-cd ~/Developer/agent-skills
-./install.sh
-```
+Ask **Codex**:
 
-What `./install.sh` sets up (non-destructively):
+> Install the skill from `https://github.com/dmatora/agent-skills/tree/main/skills/codex-dev-orchestrator`
 
-- Symlinks every skill in `skills/` into **Codex** (`${CODEX_HOME:-~/.codex}/skills/`).
-- **Never overwrites existing files or custom configs**—existing paths are left untouched and reported.
-
-Pull updates anytime with `git pull`—everything is symlinked.
+Codex's built-in `skill-installer` places it in `${CODEX_HOME:-~/.codex}/skills/codex-dev-orchestrator`. *(If you prefer a symlinked clone that updates via `git pull`, clone the repo and run `./install.sh`.)*
 
 ---
 

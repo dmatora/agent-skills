@@ -51,13 +51,11 @@ flowchart LR
 
 ## Установка и требования
 
-Установите из [корня репозитория](../../../i18n/README.ru.md):
+Напишите в **Codex**:
 
-```bash
-./install.sh
-```
+> Установи skill из `https://github.com/dmatora/agent-skills/tree/main/skills/codex-dev-orchestrator`
 
-Скрипт подключит симлинк навыка в `${CODEX_HOME:-~/.codex}/skills/codex-dev-orchestrator`.
+Навык установится в `${CODEX_HOME:-~/.codex}/skills/codex-dev-orchestrator` (или склонируйте репозиторий и запустите `./install.sh` из [корня репозитория](../../../i18n/README.ru.md), если нужен симлинк).
 
 - **Настройка моделей (`.env.agents`):** при инициализации проекта проверьте доступные модели и сохраните актуальные ID `Sol` и `Luna` в `.env.agents` (`SOL_MODEL`, `LUNA_MODEL`). Сессия читает эти значения при старте чата (и при необходимости подбирает под них настроенные профили запуска с `xhigh`).
 

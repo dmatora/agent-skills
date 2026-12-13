@@ -39,20 +39,13 @@ flowchart LR
 
 ---
 
-## Установка за 30 секунд
+## Установка
 
-```bash
-git clone https://github.com/dmatora/agent-skills.git ~/Developer/agent-skills
-cd ~/Developer/agent-skills
-./install.sh
-```
+Напишите в **Codex**:
 
-Что аккуратно настраивает `./install.sh`:
+> Установи skill из `https://github.com/dmatora/agent-skills/tree/main/skills/codex-dev-orchestrator`
 
-- Подключает симлинками навыки из `skills/` в **Codex** (`${CODEX_HOME:-~/.codex}/skills/`).
-- **Ничего не затирает:** существующие файлы, конфиги и чужие симлинки остаются нетронутыми (скрипт просто сообщит о пропуске).
-
-Обновление репозитория — обычный `git pull`, все ссылки подхватятся сразу.
+Встроенный `skill-installer` установит навык в `${CODEX_HOME:-~/.codex}/skills/codex-dev-orchestrator`. *(Если нужен локальный клон с симлинком под `git pull`, склонируйте репозиторий и запустите `./install.sh`.)*
 
 ---
 

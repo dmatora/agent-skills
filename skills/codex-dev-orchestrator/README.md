@@ -51,13 +51,11 @@ flowchart LR
 
 ## Installation & Requirements
 
-Install from the [repository root](../../README.md):
+Ask **Codex**:
 
-```bash
-./install.sh
-```
+> Install the skill from `https://github.com/dmatora/agent-skills/tree/main/skills/codex-dev-orchestrator`
 
-This symlinks `codex-dev-orchestrator` into `${CODEX_HOME:-~/.codex}/skills/codex-dev-orchestrator`.
+This installs `codex-dev-orchestrator` into `${CODEX_HOME:-~/.codex}/skills/codex-dev-orchestrator` (or clone the repo and run `./install.sh` from the [repository root](../../README.md) for a symlink).
 
 - **Model configuration (`.env.agents`):** During project initialization, inspect available models and save the latest `Sol` and `Luna` IDs as `SOL_MODEL` and `LUNA_MODEL` in `.env.agents`. Each session reads those saved IDs at chat start (matching them to configured `xhigh` launch profiles if your runtime uses profiles).
 
