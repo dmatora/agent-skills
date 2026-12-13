@@ -2,19 +2,20 @@
 
 # Codex Development Orchestrator
 
-**Turn Codex from a solo coder that grades its own homework into an adversarial Architect → Builder → Auditor workflow.**
+**Stop paying senior-architect rates for bricklaying: `Sol` (Senior Blueprint) → `Luna` (Fast Build) → Fresh `Sol` (Full Inspection).**
 
 ---
 
-## Why Solo-Model Coding Breaks Down on Real Tasks
+## Why Solo-Model Coding Breaks Down
 
-When a single AI model instance plans a change, writes the code, reviews its own diff, and commits inside one long conversation, three failure modes show up fast:
+Asking one model to plan, code, and inspect everything in one long session hits the same predictable traps:
 
-1. **Confirmation bias in self-review:** The model that just spent 2,000 tokens inventing a shortcut is the worst possible reviewer of that shortcut.
-2. **Tangled multi-part diffs:** Ask for three related changes and you get one sprawling commit where unfinished refactors, edge-case bugs, and unrelated working-tree edits blur together.
-3. **Messy Git commits:** Uncommitted local work gets swept into a commit by mistake, or changes get pushed before review.
+1. **Paying architect rates for bricklaying (`20×` token gap):** `Luna` tokens cost **20× less** than `Sol` (`$0.10/$0.50` vs `$2.00/$10.00` per 1M input/output; `10×` less cached). Running everything on `Sol` burns quota on routine edits; running everything on `Luna` means skipping the architect.
+2. **Demolition without a blueprint:** Jumping straight into code without a senior spec invites rework, missed edge cases, and drifting interfaces.
+3. **Tired-eyes review & patch-only checks:** By the end of a long coding session, tool logs and dead ends crowd out the original requirements, and fixes often get checked in isolation—like inspecting one patched wall instead of the whole apartment.
+4. **Messy Git commits:** Unrelated local work gets swept into a commit, or untested edits get pushed prematurely.
 
-**Codex Development Orchestrator** fixes this by splitting planning, implementation, and review across specialized models and fresh instances—while keeping pure copy/formatting edits instant unless full orchestration is explicitly requested.
+**Codex Development Orchestrator** pairs senior planning and fresh-eyes full inspection with fast, low-cost coding—keeping pure copy tweaks instant unless full orchestration is requested.
 
 ---
 
@@ -23,17 +24,17 @@ When a single AI model instance plans a change, writes the code, reviews its own
 Your main chat acts as the orchestrator (running whatever model you selected) and drives a strict four-stage loop:
 
 ```mermaid
-flowchart LR
-    S1["1. Sol (xhigh): Brief & Criteria"] --> L1["2. Luna (xhigh): Implement & Checks"]
-    L1 --> S2["3. Fresh Sol (xhigh): Cold Full Audit"]
+flowchart TD
+    S1["1. Sol (Senior, xhigh): Blueprint & Criteria"] --> L1["2. Luna (Builder, xhigh): Implement & Checks"]
+    L1 --> S2["3. Fresh Sol (Senior, xhigh): Fresh-Eyes Full Audit"]
     S2 -->|"Actionable findings"| L1
-    S2 -->|"Explicit ACCEPT"| L2["4. Luna (xhigh): Scoped Commit"]
+    S2 -->|"Explicit ACCEPT"| L2["4. Luna (Builder, xhigh): Scoped Commit"]
 ```
 
-1. **Technical Brief & Criteria (`Sol xhigh`):** Inspects project instructions and relevant code, then defines a concrete code-level brief and verifiable acceptance criteria (surfacing missing product decisions rather than guessing). **Strictly read-only—Sol never edits files.**
-2. **Implementation (`Luna xhigh`):** Implements the brief without committing (directly if the current session is already `Luna`), and runs tests or checks when requested by the user or mandated by project instructions.
-3. **Cold Full-Task Audit (Fresh `Sol xhigh`):** A **brand-new** Sol instance—with zero shared implementation context—audits the **entire task** against the original brief, acceptance criteria, and check results (not just the latest fix). Actionable findings go back to Luna, followed by another fresh Sol audit until Sol gives an explicit full `ACCEPT`.
-4. **Clean Local Commit (`Luna xhigh`):** Only after explicit full `ACCEPT` does Luna commit strictly that task's changes following repository conventions—never pushing automatically and never sweeping in unrelated files.
+1. **Blueprint & Criteria (`Sol` — Senior Architect, `xhigh`):** Inspects project instructions and relevant code, then defines a concrete code-level brief and verifiable acceptance criteria before any edit (surfacing missing product decisions rather than guessing). **Strictly read-only—Sol never edits files.**
+2. **Implementation (`Luna` — Fast Builder, `xhigh`):** Implements the brief without committing (directly if the current session is already `Luna`), and runs tests or checks when requested by the user or mandated by project instructions.
+3. **Fresh-Eyes Full Audit (Fresh `Sol` — Senior Inspector, `xhigh`):** A **brand-new** `Sol` instance—with a clean context free of implementation noise—audits the **entire task** against the original brief, acceptance criteria, and check results (not just the latest fix). Actionable findings go back to `Luna`, followed by another fresh `Sol` audit until `Sol` gives an explicit full `ACCEPT`.
+4. **Clean Local Commit (`Luna` — Fast Builder, `xhigh`):** Only after explicit full `ACCEPT` does `Luna` commit strictly that task's changes following repository conventions—never pushing automatically and never sweeping in unrelated files.
 
 ---
 

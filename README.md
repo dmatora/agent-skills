@@ -2,55 +2,47 @@
 
 # Agent Skills
 
-**Stop letting one AI model grade its own homework.**
+**Stop paying senior-architect rates for bricklaying.**
 
-A focused engineering orchestration skill for **Codex**—splitting planning, implementation, and cold verification across specialized models and fresh instances without manual copy-paste.
-
----
-
-## Why This Exists
-
-When a single AI coding agent plans a change, writes the code, reviews its own diff, and commits inside one context window, predictable failure modes show up fast:
-
-1. **Confirmation bias in self-review:** The model instance that just spent 2,000 tokens inventing a shortcut is the worst possible reviewer of that shortcut.
-2. **Tangled commits and partial audits:** Asking for multi-part work or incremental fixes leads to sprawling commits or audits that check only the latest patch instead of the whole task.
-3. **Messy Git commits:** Uncommitted local work gets swept into a task commit by mistake, or changes get pushed before review.
+**[Codex Development Orchestrator](skills/codex-dev-orchestrator/README.md)** delivers higher-quality code at a fraction of the cost by splitting every task into **Senior Blueprint (`Sol`) → Fast Build (`Luna`) → Fresh Senior Inspection (`Sol`)**.
 
 ---
 
-## The Skill: [Codex Development Orchestrator](skills/codex-dev-orchestrator/README.md)
+## Why This Feels Obvious Once You Try It
 
-Turn Codex from a solo coder into a disciplined engineering loop where **the model instance that writes the code never signs off on its own work**.
+1. **You don't hire the lead architect to lay bricks (`20×` cheaper coding tokens):**
+   `Luna` tokens cost **20× less** than `Sol` (`$0.10/$0.50` vs `$2.00/$10.00` per 1M input/output; `10×` less cached). Instead of burning expensive frontier reasoning on reading files, boilerplate edits, and fix loops, you pay senior rates only for the blueprint and final inspection.
+2. **Blueprints before demolition (`Sol` plans before a single line changes):**
+   Telling a builder *"just remodel the kitchen"* invites rework. Having the senior architect measure the room and lock in a clear checklist before anyone picks up a hammer catches costly mistakes before code is written.
+3. **Fresh eyes in the morning, not tired eyes after a 12-hour shift (clean audit context):**
+   After hours of trial and error, one long chat gets tunnel vision—clogged with logs, dead ends, and half-remembered edits. A **brand-new `Sol` instance** walks in fresh with only the blueprint and the finished work, spotting flaws a tired builder stops seeing.
+4. **Inspect the whole apartment, not just the patched wall (full-task audit):**
+   If a worker fixes a scratch and you only inspect that spot, you miss the paint spilled on the floor. After any fix, the fresh inspector checks the **entire task** against every original requirement until everything passes at once.
+
+---
+
+## How the Loop Works
 
 ```mermaid
-flowchart LR
-    S1["1. Sol (xhigh): Brief & Criteria"] --> L1["2. Luna (xhigh): Implement & Checks"]
-    L1 --> S2["3. Fresh Sol (xhigh): Cold Full Audit"]
-    S2 -->|"Actionable findings"| L1
-    S2 -->|"Explicit ACCEPT"| L2["4. Luna (xhigh): Scoped Commit"]
+flowchart TD
+    S1["1. Sol (Senior): Blueprint & Checklist"] --> L1["2. Luna (Builder): Implement & Checks"]
+    L1 --> S2["3. Fresh Sol (Senior): Fresh-Eyes Full Inspection"]
+    S2 -->|"Findings"| L1
+    S2 -->|"Explicit ACCEPT"| L2["4. Luna (Builder): Clean Local Commit"]
 ```
 
-- **Separation of powers:** `Sol` (`xhigh`) inspects the repo and writes a code-level technical brief and acceptance criteria without editing files. `Luna` (`xhigh`) implements without committing (directly if the session is already `Luna`) and runs requested or mandatory project checks. A **brand-new `Sol` (`xhigh`) instance**—with zero shared implementation context—audits the **entire task** against the original brief and criteria until explicit full `ACCEPT`. Only then does `Luna` commit locally.
-- **Zero-ceremony fast path (unless explicitly requested):** Pure copy or formatting edits (`typos, wording, whitespace, display_name/short_description` that leave behavior, interfaces, layout, and instructions untouched) bypass orchestration unless `codex-dev-orchestrator` was explicitly requested.
-- **Git-first safety:** Verifies Git tracking before any edit, preserves unrelated uncommitted changes, stages strictly this task's files, and never pushes automatically.
-- **Project model config (`.env.agents`):** Resolves the latest `Sol` and `Luna` model IDs into `.env.agents` (`SOL_MODEL`, `LUNA_MODEL`) during project initialization and reads them at chat start without hardcoding model versions.
+- **Configurable models via `.env.agents`:** Saves `SOL_MODEL` and `LUNA_MODEL` once per project—swap models anytime without rewriting prompts.
+- **Zero-ceremony fast path:** Pure copy and typo tweaks run directly unless full orchestration is explicitly requested.
+- **Git-first safety:** Requires a Git repository, preserves unrelated uncommitted work, and never pushes automatically.
 
-**[Read the Orchestrator guide →](skills/codex-dev-orchestrator/README.md)** ([На русском](skills/codex-dev-orchestrator/i18n/README.ru.md))
+**[Read the full Orchestrator guide →](skills/codex-dev-orchestrator/README.md)** ([На русском](skills/codex-dev-orchestrator/i18n/README.ru.md))
 
 ---
 
-## Installation
+## Install in Codex
 
 Ask **Codex**:
 
 > Install the skill from `https://github.com/dmatora/agent-skills/tree/main/skills/codex-dev-orchestrator`
 
-Codex's built-in `skill-installer` places it in `${CODEX_HOME:-~/.codex}/skills/codex-dev-orchestrator`. *(If you prefer a symlinked clone that updates via `git pull`, clone the repo and run `./install.sh`.)*
-
----
-
-## Design Principles
-
-- **Adversarial verification over self-approval.** Separating Architect, Builder, and Auditor roles ensures assumptions are tested against the full task and real code by a fresh instance.
-- **Git-guarded mutations.** Orchestrated implementations require Git tracking, keep dirty working trees intact, and commit only after explicit full `ACCEPT`.
-- **Rich docs for humans, surgical prompts for agents.** Tutorials live in `README.md`. Every `SKILL.md` stays compact (~15–20 lines) so your agent spends its context window on your codebase, not prompt bloat.
+Codex's built-in `skill-installer` installs it into `${CODEX_HOME:-~/.codex}/skills/codex-dev-orchestrator`. *(Prefer a symlinked clone for `git pull` updates? Clone the repo and run `./install.sh`.)*
